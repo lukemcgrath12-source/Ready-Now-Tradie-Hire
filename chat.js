@@ -169,6 +169,9 @@
     window.rnTrack = function(name, data){
       try { if(window.gtag) window.gtag('event', name, data || {}); } catch(e){}
       try { if(window.va) window.va('event', {name: name, data: data || {}}); } catch(e){}
+      // GA4 standard names so calls, emails and enquiries line up with other Latitude client properties
+      var alias = {call_click: 'click_to_call', email_click: 'click_email', post_job_submit: 'form_submit', contact_submit: 'form_submit', request_submit: 'form_submit'}[name];
+      try { if(alias && window.gtag) window.gtag('event', alias, data || {}); } catch(e){}
     };
     document.addEventListener('click', function(e){
       var a = e.target.closest && e.target.closest('a,button'); if(!a) return;
